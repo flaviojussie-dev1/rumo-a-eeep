@@ -80,6 +80,10 @@ export const AboutModal: React.FC<AboutModalProps> = ({ onClose, anosTexto }) =>
                 <strong className="text-[#9b1329]">Chance baixa (&lt; 25%):</strong> média abaixo da estimativa projetada e dos anos anteriores.
               </div>
             </div>
+            <div className="mt-2.5 p-2.5 rounded-xl bg-cyan-50/70 border border-cyan-200/70 text-cyan-950 text-xs leading-relaxed">
+              <strong>✨ Matrizes Atualizadas para 2027:</strong> Na <em>EEEP Edson Queiroz</em>, Informática evoluiu para <strong>Inteligência Artificial</strong> (projeção sustentada pela série histórica de TI). Na <em>EEEP Pedro de Queiroz</em>, Hospedagem foi substituída por <strong>Segurança Cibernética</strong> (com estimativa calibrada pela migração das maiores notas da escola e pelo alto padrão de corte dos cursos de TI da CREDE 09).
+            </div>
+
             <p className="text-[11px] text-muted italic">
               * O cálculo é 100% determinístico e reproduzível no seu aparelho, sem variações entre telas. Cursos com 1 ano de histórico recebem intervalo de confiança ajustado.
             </p>

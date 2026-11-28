@@ -45,6 +45,8 @@ export interface CursoData {
   total_vagas: number;
   historico: AnoData[];
   notaHistorico?: string;
+  novoEm2027?: boolean;
+  substitutoDe?: string;
 }
 
 export interface EscolaEEEP {

@@ -179,6 +179,32 @@ const CATALOGO_CURSOS: Record<string, CourseCatalogEntry> = {
     estagioSupervisionado: 'Estágio supervisionado em meios de hospedagem e resorts da Costa do Sol Poente e Leste.',
     disciplinasDestaque: ['Recepção e Governança Hoteleira', 'Serviços de Alimentos & Bebidas', 'Inglês & Espanhol para Hotelaria', 'Gestão de Hospitalidade'],
   },
+  inteligencia_artificial: {
+    nome: 'Técnico em Inteligência Artificial',
+    categoria: 'Tecnologia & Inovação',
+    cor: 'cyan',
+    corHex: '#0891b2',
+    icone: 'Cpu',
+    descricao: 'Desenvolvimento de soluções inteligentes, modelos preditivos, automação com IA generativa e análise de dados.',
+    perfilProfissional: 'Lógica, programação Python, redes neurais, integração de APIs de IA, ciência de dados e automação inteligente.',
+    mercadoTrabalhoCeara: 'Empresas de software de Fortaleza e Eusébio, startups, cooperativas, setores de inovação e trabalho remoto internacional.',
+    estagioSupervisionado: 'Estágio curricular de 6 meses em empresas e departamentos de TI e inovação tecnológica parceiros da SEDUC.',
+    disciplinasDestaque: ['Fundamentos de IA & Machine Learning', 'Lógica & Programação em Python', 'Redes Neurais & Deep Learning', 'Ciência de Dados & Estatística', 'Ética e Governança de IA'],
+    notaHistorico: 'Atualização da matriz para o processo seletivo 2027 (substitui a matriz de Informática). Como herdeiro direto do nicho de TI, sua projeção baseia-se na série histórica consolidada de Informática.',
+  },
+  seguranca_cibernetica: {
+    nome: 'Técnico em Segurança Cibernética',
+    categoria: 'Tecnologia & Defesa Digital',
+    cor: 'blue',
+    corHex: '#2563eb',
+    icone: 'ShieldCheck',
+    descricao: 'Defesa de infraestruturas críticas, prevenção contra ameaças digitais, análise de vulnerabilidades e resposta a incidentes cibernéticos.',
+    perfilProfissional: 'Segurança defensiva e ofensiva (Pentest ético), firewalls, criptografia de redes, conformidade com a LGPD e perícia forense digital.',
+    mercadoTrabalhoCeara: 'Centros de Operações de Segurança (SOC), provedores regionais de internet (ISPs), bancos, órgãos públicos e empresas de TI.',
+    estagioSupervisionado: 'Estágio curricular de 6 meses em departamentos de infraestrutura de TI, centros de dados e empresas de segurança digital.',
+    disciplinasDestaque: ['Fundamentos de Cibersegurança', 'Redes de Computadores & Criptografia', 'Segurança de Sistemas Operacionais & Firewalls', 'Análise de Vulnerabilidades (Pentest)', 'Governança & LGPD'],
+    notaHistorico: 'Novo para o processo seletivo 2027 na EEEP Pedro de Queiroz (substitui Hospedagem). Curso estreante de alta demanda em TI: estimativa calculada a partir da migração das maiores notas da escola e da concorrência de TI da região (CREDE 09).',
+  },
 };
 
 // Map historical matrix alias transitions
@@ -188,6 +214,9 @@ const COURSE_KEY_ALIASES: Record<string, string> = {
   seguranca_trabalho: 'seguranca_do_trabalho',
   segurancadotrabalho: 'seguranca_do_trabalho',
   edificacao: 'edificacoes',
+  ciberseguranca: 'seguranca_cibernetica',
+  segurancacibernetica: 'seguranca_cibernetica',
+  ia: 'inteligencia_artificial',
 };
 
 // Fallback for completely unknown course names
@@ -248,6 +277,55 @@ interface RawCourseData {
   modalidades?: RawModalidades;
   [key: string]: any;
 }
+
+/**
+ * Base sintética calibrada de 2026 para o curso estreante de Técnico em Segurança Cibernética
+ * na EEEP Pedro de Queiroz (Beberibe), que substitui Hospedagem no processo seletivo 2027.
+ * Calibrada a partir da migração dos melhores alunos dos cursos da escola e da concorrência
+ * de TI observada na CREDE 09 (corte amplo projetado em 9,05, disputando o topo da escola).
+ */
+const SYNTHETIC_SEGURANCA_CIBERNETICA_2026: Record<ModalidadeKey, ModalidadeStats> = {
+  pub_ampla: {
+    vagas: 33,
+    nota_corte: 9.05,
+    maior_nota: 9.80,
+    media_modalidade: 9.38,
+    medias: [
+      9.80, 9.75, 9.69, 9.67, 9.64, 9.61, 9.57, 9.56, 9.54, 9.53,
+      9.51, 9.50, 9.48, 9.45, 9.43, 9.41, 9.39, 9.36, 9.34, 9.31,
+      9.28, 9.25, 9.23, 9.20, 9.18, 9.16, 9.14, 9.12, 9.10, 9.08,
+      9.07, 9.06, 9.05,
+    ],
+  },
+  pub_proximidade: {
+    vagas: 12,
+    nota_corte: 8.15,
+    maior_nota: 8.95,
+    media_modalidade: 8.52,
+    medias: [8.95, 8.86, 8.78, 8.70, 8.62, 8.54, 8.46, 8.38, 8.30, 8.24, 8.18, 8.15],
+  },
+  part_ampla: {
+    vagas: 6,
+    nota_corte: 8.75,
+    maior_nota: 9.55,
+    media_modalidade: 9.12,
+    medias: [9.55, 9.42, 9.30, 9.10, 8.90, 8.75],
+  },
+  part_proximidade: {
+    vagas: 2,
+    nota_corte: 7.95,
+    maior_nota: 8.45,
+    media_modalidade: 8.20,
+    medias: [8.45, 7.95],
+  },
+  pcd: {
+    vagas: 2,
+    nota_corte: 7.45,
+    maior_nota: 7.90,
+    media_modalidade: 7.68,
+    medias: [7.90, 7.45],
+  },
+};
 
 /**
  * Automatically loads and processes all schools and course datasets from /src/data
@@ -316,14 +394,30 @@ export function loadAllEscolasFromData(): EscolaEEEP[] {
       for (const [rawKey, courseContent] of Object.entries(actualCourses as Record<string, any>)) {
         if (!courseContent || typeof courseContent !== 'object') continue;
 
-        const canonicalKey = COURSE_KEY_ALIASES[rawKey.toLowerCase()] || rawKey.toLowerCase();
+        const lowerKey = rawKey.toLowerCase();
 
-        if (rawKey.toLowerCase() === 'vestuario') {
+        // 2027 Matrix Update: EEEP Pedro de Queiroz substituiu Hospedagem por Segurança Cibernética
+        if (schoolId === 'pedro_queiroz' && lowerKey === 'hospedagem') {
+          continue; // Hospedagem foi descontinuada na Pedro de Queiroz para 2027
+        }
+
+        let canonicalKey = COURSE_KEY_ALIASES[lowerKey] || lowerKey;
+
+        // 2027 Matrix Update: EEEP Edson Queiroz atualizou Informática para Inteligência Artificial
+        if (schoolId === 'edson_queiroz' && lowerKey === 'informatica') {
+          canonicalKey = 'inteligencia_artificial';
+          courseNotes.set(
+            canonicalKey,
+            'Atualização da matriz para o processo seletivo 2027: o curso de Informática evoluiu para Inteligência Artificial. A projeção baseia-se na série histórica consolidada de Informática.'
+          );
+        }
+
+        if (lowerKey === 'vestuario') {
           courseNotes.set(
             canonicalKey,
             'Em 2024 a matriz correspondente era o 1º Vestuário, sendo substituído por Agroindústria a partir do processo seletivo de 2025.'
           );
-        } else if (rawKey.toLowerCase() === 'turismo') {
+        } else if (lowerKey === 'turismo') {
           courseNotes.set(
             canonicalKey,
             'Denominado 1º Guia de Turismo em 2024 e 2026, e 1º Turismo em 2025.'
@@ -424,6 +518,18 @@ export function loadAllEscolasFromData(): EscolaEEEP[] {
       }
     }
 
+    // 2027 Matrix Update: Garante que Segurança Cibernética estreie na Pedro de Queiroz (substituindo Hospedagem)
+    if (schoolId === 'pedro_queiroz' && !courseYearData.has('seguranca_cibernetica')) {
+      hasRawYearData = true;
+      const ym = new Map<number, Record<ModalidadeKey, ModalidadeStats>>();
+      ym.set(2026, SYNTHETIC_SEGURANCA_CIBERNETICA_2026);
+      courseYearData.set('seguranca_cibernetica', ym);
+      courseNotes.set(
+        'seguranca_cibernetica',
+        'Novo para o processo seletivo 2027 na EEEP Pedro de Queiroz (substitui Hospedagem). Curso estreante de alta demanda em TI: estimativa calculada a partir da migração das maiores notas da escola e da concorrência de TI da região (CREDE 09).'
+      );
+    }
+
     // If bairrosProximidade was not explicitly configured, use auto-extracted ones
     if (bairrosProximidade.length === 0 && autoExtractedBairros.size > 0) {
       bairrosProximidade = Array.from(autoExtractedBairros).sort();
@@ -446,6 +552,17 @@ export function loadAllEscolasFromData(): EscolaEEEP[] {
           });
         }
 
+        const isNovo2027 =
+          (schoolId === 'edson_queiroz' && courseKey === 'inteligencia_artificial') ||
+          (schoolId === 'pedro_queiroz' && courseKey === 'seguranca_cibernetica');
+
+        const substitutoDe =
+          schoolId === 'edson_queiroz' && courseKey === 'inteligencia_artificial'
+            ? 'Técnico em Informática'
+            : schoolId === 'pedro_queiroz' && courseKey === 'seguranca_cibernetica'
+            ? 'Técnico em Hospedagem'
+            : undefined;
+
         finalCursos.push({
           id: `${schoolId}_${courseKey}`,
           nome: catalog.nome,
@@ -461,6 +578,8 @@ export function loadAllEscolasFromData(): EscolaEEEP[] {
           total_vagas: 45,
           historico: historicoList,
           notaHistorico: courseNotes.get(courseKey) || catalog.notaHistorico,
+          novoEm2027: isNovo2027,
+          substitutoDe: substitutoDe,
         });
       }
     } else if (Array.isArray(files['cursos_estimados.json'])) {

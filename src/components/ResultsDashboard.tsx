@@ -131,10 +131,10 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
 
   const getCourseIcon = (categoria: string, nome: string) => {
     if (nome.includes('Enfermagem')) return <Activity className="w-5 h-5 text-abaixo-fg" />;
-    if (nome.includes('Informática')) return <Cpu className="w-5 h-5 text-cyan-600" />;
+    if (nome.includes('Informática') || nome.includes('Inteligência Artificial')) return <Cpu className="w-5 h-5 text-cyan-600" />;
+    if (nome.includes('Cibernética') || nome.includes('Segurança')) return <ShieldCheck className="w-5 h-5 text-blue-600" />;
     if (nome.includes('Turismo') || nome.includes('Hospedagem')) return <Compass className="w-5 h-5 text-disputa-fill" />;
     if (nome.includes('Agroindústria') || nome.includes('Agronegócio') || nome.includes('Meio Ambiente')) return <Sprout className="w-5 h-5 text-folgado-fill" />;
-    if (nome.includes('Segurança')) return <ShieldCheck className="w-5 h-5 text-disputa-fill" />;
     if (nome.includes('Edificações')) return <Building2 className="w-5 h-5 text-disputa-fill" />;
     if (nome.includes('Eletrotécnica')) return <Zap className="w-5 h-5 text-yellow-600" />;
     return <Briefcase className="w-5 h-5 text-indigo-600" />;
@@ -487,7 +487,12 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
                               </span>
                             </td>
                             <td className="p-3 font-bold text-ink">
-                              {item.curso.nome}
+                              <span>{item.curso.nome}</span>
+                              {item.curso.novoEm2027 && (
+                                <span className="ml-1.5 inline-flex items-center gap-0.5 rounded-full bg-cyan-50 text-cyan-800 border border-cyan-200/80 px-1.5 py-0.2 text-[9px] font-bold">
+                                  Matriz 2027
+                                </span>
+                              )}
                             </td>
                             {displayMatrixYears.map((yr) => {
                               const val = item.cortesPorAno?.[yr];
@@ -605,9 +610,17 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
                     >
                       {/* Left: Course details & badges */}
                       <div className="flex-1 min-w-0">
-                        <h4 className="font-display font-bold text-[15px] sm:text-[16px] text-ink leading-tight">
-                          {curso.nome}
-                        </h4>
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <h4 className="font-display font-bold text-[15px] sm:text-[16px] text-ink leading-tight">
+                            {curso.nome}
+                          </h4>
+                          {curso.novoEm2027 && (
+                            <span className="inline-flex items-center gap-0.5 rounded-full bg-cyan-50 text-cyan-800 border border-cyan-200/80 px-2 py-0.5 text-[10px] font-bold">
+                              <Sparkles className="w-2.5 h-2.5 text-cyan-600" />
+                              Matriz 2027
+                            </span>
+                          )}
+                        </div>
 
                         <div className="flex items-center gap-1.5 text-xs text-muted mt-1 leading-snug flex-wrap">
                           <span>{escola?.municipio}</span>
@@ -807,9 +820,21 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
                             </div>
                           </div>
                           {curso.notaHistorico && (
-                            <p className="text-[11px] text-muted italic mt-1.5">
-                              ℹ️ {curso.notaHistorico}
-                            </p>
+                            <div className={`mt-2 p-2.5 rounded-[12px] border text-[11px] leading-relaxed flex items-start gap-2 ${
+                              curso.novoEm2027
+                                ? 'bg-cyan-50/70 border-cyan-200/80 text-cyan-950'
+                                : 'bg-page/70 border-line text-muted'
+                            }`}>
+                              <Info className={`w-4 h-4 flex-none mt-0.5 ${curso.novoEm2027 ? 'text-cyan-700' : 'text-navy'}`} />
+                              <div>
+                                {curso.novoEm2027 && (
+                                  <strong className="font-bold text-cyan-900 block mb-0.5">
+                                    Atualização da Matriz Curricular (Processo Seletivo 2027):
+                                  </strong>
+                                )}
+                                <span>{curso.notaHistorico}</span>
+                              </div>
+                            </div>
                           )}
                           {item.alertaCorteRecenteSuperior && (
                             <div className="mt-2 p-2.5 rounded-[12px] bg-blue-50/70 border border-blue-200/80 text-blue-950 text-[11px] leading-relaxed flex items-start gap-2">
@@ -821,7 +846,7 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
                               </div>
                             </div>
                           )}
-                          {item.anosHistoricosValidos === 1 && (
+                          {item.anosHistoricosValidos === 1 && !curso.novoEm2027 && (
                             <div className="mt-1.5 p-2 rounded-[10px] bg-blue-50/70 border border-blue-200/60 text-blue-900 text-[11px] leading-relaxed flex items-start gap-1.5">
                               <span className="text-blue-600 font-bold flex-none">ℹ️</span>
                               <span>Este curso possui apenas 1 ano de histórico oficial. A projeção é uma estimativa inicial.</span>
