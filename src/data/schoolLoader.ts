@@ -396,12 +396,20 @@ export function loadAllEscolasFromData(): EscolaEEEP[] {
 
         const lowerKey = rawKey.toLowerCase();
 
-        // 2027 Matrix Update: EEEP Pedro de Queiroz substituiu Hospedagem por Segurança Cibernética
-        if (schoolId === 'pedro_queiroz' && lowerKey === 'hospedagem') {
-          continue; // Hospedagem foi descontinuada na Pedro de Queiroz para 2027
+        // 2027 Matrix Update: EEEP Pedro de Queiroz substituiu Hospedagem por Segurança Cibernética (2027)
+        // e já havia substituído Agronegócio por Administração (a partir de 2025)
+        if (schoolId === 'pedro_queiroz' && (lowerKey === 'hospedagem' || lowerKey === 'agronegocio')) {
+          continue;
         }
 
         let canonicalKey = COURSE_KEY_ALIASES[lowerKey] || lowerKey;
+
+        if (schoolId === 'pedro_queiroz' && canonicalKey === 'administracao') {
+          courseNotes.set(
+            canonicalKey,
+            'Em 2024 a matriz correspondente era Agronegócio, sendo substituído por Administração a partir do processo seletivo de 2025.'
+          );
+        }
 
         // 2027 Matrix Update: EEEP Edson Queiroz atualizou Informática para Inteligência Artificial
         if (schoolId === 'edson_queiroz' && lowerKey === 'informatica') {
